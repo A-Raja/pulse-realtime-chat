@@ -1,0 +1,10 @@
+{
+  "name": "grok-socketio-bot",
+  "version": "1.0.0",
+  "description": "Open-source xAI Grok 4.3 room assistant and moderation middleware for Socket.IO communities",
+  "main": "grok_socketio_bot.js",
+  "scripts": {
+    "test": "node --test test_bot.js"
+  },
+  "license": "MIT"
+}
