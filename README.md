@@ -1,20 +1,33 @@
-# Pulse Realtime Chat — Distributed Socket.IO Showcase & `@grok` Middleware
+# 💬 Pulse Realtime Chat — Live Socket.IO Platform & `@grok` Middleware
 
-[![CI](https://github.com/A-Raja/pulse-realtime-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/A-Raja/pulse-realtime-chat/actions/workflows/ci.yml)
+> **🌐 Visual Case Study & Live Architecture:** **[https://a-raja.github.io/pulse-realtime-chat/](https://a-raja.github.io/pulse-realtime-chat/)**  
+> **🚀 Live Production App (Oracle Cloud Linux):** **[http://152.70.74.91/](http://152.70.74.91/)**
 
-> **Live Production Platform:** **[http://152.70.74.91/](http://152.70.74.91/)** *(Deployed on Oracle Cloud Linux)*  
-> **Notice:** Core production server code, hardware anti-bot fingerprinting, token-bucket rate limiting, and admin moderation internals are kept in a **private repository** to protect live deployment security. This public repository provides the system architecture showcase and the open-source **`@grok` (`grok-4.3`) Socket.IO middleware**.
+> **Security Notice:** Core production server code, hardware fingerprint salts, token-bucket rate limiters, and admin controls remain in a **private repository** to protect the live deployment at `152.70.74.91`. This public showcase documents the live UI screens and open-sources the zero-dependency **`grok_socketio_bot.js` (`grok-4.3`) middleware**.
 
 ---
 
-## Distributed Architecture
+## Multi-Screen Production Walkthrough
+
+| 1. Live Zero-Signup Guest Onboarding | 2. Active Multi-Room Lobby |
+| :---: | :---: |
+| ![Landing Page](docs/screenshots/01_landing_instant_join.png) | ![Multi-Room Lobby](docs/screenshots/02_multi_room_lobby_chat.png) |
+
+| 3. `@grok` AI Channel (`AI & Startups`) | 4. Anti-Bot Fingerprint & Token-Bucket Shield |
+| :---: | :---: |
+| ![AI & Startups Room](docs/screenshots/03_grok_ai_room_assistant.png) | ![Abuse Defense Architecture](docs/screenshots/04_antibot_rate_limit_arch.png) |
+
+---
+
+## ⚙️ How It Works
 
 ```mermaid
 flowchart LR
-    A["Web & Mobile Clients"] --> B["Nginx Reverse Proxy"]
-    B --> C["Private Core Socket.IO Server (Anti-Bot + Rate Limiter)"]
-    C --> D["grok_socketio_bot.js (@grok / Auto-Moderation via grok-4.3)"]
-    C --> E["Atomic Async State Persistence & Ephemeral Media Sweeper"]
+    A["Web & Mobile Clients"] --> B["Nginx WebSocket Proxy (OCI ARM64)"]
+    B --> C["WebGL/Canvas Fingerprint + Token-Bucket Limiter"]
+    C --> D["Socket.IO Room Bus (<30ms Latency)"]
+    D --> E["grok_socketio_bot.js (@grok 4.3 Q&A + Moderation)"]
+    D --> F["Atomic Rename-Swap Persistence + Media Sweeper"]
 ```
 
 ---

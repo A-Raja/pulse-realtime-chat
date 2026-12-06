@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pulse Real-Time Chat — Live Distributed Socket.IO &amp; @grok Platform</title>
+  <style>
+:root {
+  --bg: #070b14;
+  --panel: #0f172a;
+  --panel-2: #111b33;
+  --border: #233152;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(circle at top center, #131f3b 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  line-height: 1.6;
+  padding-bottom: 72px;
+}
+.top-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(7, 11, 20, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1220px; margin: 0 auto; padding: 12px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.nav-brand { font-weight: 800; font-size: 14px; color: #f8fafc; letter-spacing: -0.01em; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav-link {
+  text-decoration: none; font-size: 12.5px; font-weight: 600; color: #cbd5e1;
+  padding: 6px 11px; border-radius: 8px; border: 1px solid transparent; transition: all 0.15s;
+}
+.nav-link:hover { background: #1e293b; color: #fff; border-color: #334155; }
+.nav-link.active { background: rgba(56,189,248,0.16); color: #38bdf8; border-color: rgba(56,189,248,0.4); }
+.nav-link.x-link { color: #93c5fd; border-color: rgba(147,197,253,0.25); }
+.container { max-width: 1180px; margin: 0 auto; padding: 34px 20px 0; display: flex; flex-direction: column; gap: 36px; }
+.hero {
+  background: linear-gradient(135deg, rgba(17,27,51,0.94), rgba(15,23,42,0.92));
+  border: 1px solid var(--border); border-radius: 22px; padding: 32px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.badge {
+  display: inline-block; padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: rgba(56,189,248,0.14); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); margin-bottom: 12px;
+}
+.hero h1 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 800; color: #f8fafc; letter-spacing: -0.025em; line-height: 1.18; }
+.hero p.lead { margin-top: 12px; font-size: 16px; color: #cbd5e1; max-width: 920px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.btn {
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+  background: #1e293b; color: #f8fafc; border: 1px solid #334155; transition: transform 0.12s, background 0.15s;
+}
+.btn:hover { background: #334155; transform: translateY(-1px); }
+.btn.primary { background: linear-gradient(135deg, #2563eb, #4f46e5); border-color: #60a5fa; }
+.btn.emerald { background: linear-gradient(135deg, #059669, #0d9488); border-color: #34d399; }
+.privacy-note {
+  margin-top: 18px; padding: 12px 16px; border-radius: 12px; font-size: 13px; color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.85); border: 1px solid #334155;
+}
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.metric-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
+}
+.metric-card .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+.metric-card .v { font-size: 24px; font-weight: 800; color: #f8fafc; margin-top: 4px; }
+.metric-card .s { font-size: 12.5px; color: var(--green); margin-top: 2px; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.sec-head h2 { font-size: 23px; font-weight: 800; color: #f8fafc; }
+.sec-head p { font-size: 13.5px; color: var(--muted); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 20px; }
+.shot-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+  display: flex; flex-direction: column; cursor: zoom-in; transition: border-color 0.15s, transform 0.15s;
+}
+.shot-card:hover { border-color: #60a5fa; transform: translateY(-2px); }
+.shot-card img { width: 100%; display: block; background: #050810; border-bottom: 1px solid var(--border); }
+.shot-body { padding: 16px 18px; }
+.shot-body h3 { font-size: 16px; font-weight: 700; color: #f8fafc; }
+.shot-body p { font-size: 13.5px; color: #cbd5e1; margin-top: 6px; }
+.flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.flow-step {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+}
+.flow-step .step-num { font-size: 11.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.flow-step h3 { font-size: 15.5px; font-weight: 700; color: #f8fafc; margin: 6px 0; }
+.flow-step p { font-size: 13px; color: #cbd5e1; }
+.deep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.deep-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+.deep-card h3 { font-size: 15.5px; font-weight: 700; color: #93c5fd; margin-bottom: 8px; }
+.deep-card p, .deep-card li { font-size: 13.5px; color: #cbd5e1; }
+.deep-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 100; background: rgba(2,6,14,0.92);
+  align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 25px 80px rgba(0,0,0,0.85); }
+.page-footer {
+  margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted);
+}
+@media (max-width: 640px) { .gallery { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <nav class="top-nav"><div class="nav-inner"><span class="nav-brand">Raja (@A-Raja)</span><div class="nav-links"><a class="nav-link" href="https://a-raja.github.io/pg-admin-suite/">PG Admin &amp; Tenant Suite</a><a class="nav-link" href="https://a-raja.github.io/quant-catalyst/">Quant Catalyst</a><a class="nav-link" href="https://a-raja.github.io/cineflow-ai-studio/">CineFlow 1080p AI Film</a><a class="nav-link" href="https://a-raja.github.io/ml-master-map/">ML/DE/AWS 5 Portals</a><a class="nav-link active" href="https://a-raja.github.io/pulse-realtime-chat/">Pulse Live Chat</a><a class="nav-link" href="https://a-raja.github.io/zero-dep-sql-agent/">Zero-Dep SQL Agent</a><a class="nav-link x-link" href="https://x.com/RajaForge/status/2129643084875276293" target="_blank" rel="noopener">𝕏 Pinned Film (@RajaForge)</a></div></div></nav>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Live Production Web App • Oracle Cloud Linux + Socket.IO</span>
+      <h1>Pulse Real-Time Community Platform &amp; @grok Room Middleware</h1>
+      <p class="lead">A live, zero-signup distributed WebSocket chat platform deployed on Oracle Cloud Infrastructure (ARM64 Linux + Nginx + PM2). Combines WebGL/Canvas anti-bot hardware fingerprinting, in-memory token-bucket flood protection, ephemeral media expiration, and an embedded @grok (grok-4.3) room copilot & moderation layer.</p>
+      <div class="cta-row"><a class="btn emerald" href="http://152.70.74.91/">Open Live Deployment (http://152.70.74.91/)</a><a class="btn primary" href="https://github.com/A-Raja/pulse-realtime-chat">View Middleware Repo</a><a class="btn " href="https://a-raja.github.io/pg-admin-suite/">Inspect Next: PG Admin Suite</a></div>
+      <div class="privacy-note"><strong>Security Notice:</strong> Production abuse-mitigation internals, fingerprint hashing salts, and admin moderation endpoints remain private to protect the live server at <code>152.70.74.91</code>. This page documents the live UX captures and open-source <code>grok_socketio_bot.js</code> middleware.</div>
+    </section>
+
+    <section class="metrics-grid"><div class="metric-card"><div class="k">Live Host</div><div class="v">152.70.74.91 (OCI)</div><div class="s">Nginx WS Proxy + PM2 Process Cluster</div></div><div class="metric-card"><div class="k">Abuse Defense</div><div class="v">WebGL + Token Bucket</div><div class="s">Zero-friction bot deterrence without logins</div></div><div class="metric-card"><div class="k">AI Assistant</div><div class="v">@grok (grok-4.3)</div><div class="s">Contextual room replies + safety filter</div></div><div class="metric-card"><div class="k">State Layer</div><div class="v">Atomic Rename-Swap</div><div class="s">Zero external DB overhead + media sweeper</div></div></section>
+
+    
+
+    <section>
+      <div class="sec-head">
+        <div><h2>Multi-Page Visual Walkthrough (Click Any Screen to Zoom)</h2><p>End-to-end visual tour of the production user experience &amp; system states</p></div>
+      </div>
+      <div class="gallery"><article class="shot-card"><img src="docs/screenshots/01_landing_instant_join.png" alt="1. Live Zero-Signup Guest Onboarding (152.70.74.91)" loading="lazy"/><div class="shot-body"><h3>1. Live Zero-Signup Guest Onboarding (152.70.74.91)</h3><p>Captured directly from the live Oracle Cloud production server: instant room preview and zero-friction nickname entry.</p></div></article><article class="shot-card"><img src="docs/screenshots/02_multi_room_lobby_chat.png" alt="2. Multi-Room Lobby &amp; Sub-30ms Real-Time Messaging" loading="lazy"/><div class="shot-body"><h3>2. Multi-Room Lobby &amp; Sub-30ms Real-Time Messaging</h3><p>Live channel switcher (including curated <em>🚀 AI &amp; Startups</em> and <em>Tech &amp; Coding</em> rooms), real-time member roster, and ephemeral media cards.</p></div></article><article class="shot-card"><img src="docs/screenshots/03_grok_ai_room_assistant.png" alt="3. Active Channel View &amp; @grok AI Copilot Integration" loading="lazy"/><div class="shot-body"><h3>3. Active Channel View &amp; @grok AI Copilot Integration</h3><p>Participants invoke <code>@grok</code> directly inside shared chat rooms for contextual Q&amp;A while automated moderation shields public channels.</p></div></article><article class="shot-card"><img src="docs/screenshots/04_antibot_rate_limit_arch.png" alt="4. Anti-Bot Fingerprint &amp; Token-Bucket Gateway Telemetry" loading="lazy"/><div class="shot-body"><h3>4. Anti-Bot Fingerprint &amp; Token-Bucket Gateway Telemetry</h3><p>Visualizes how Nginx WebSocket upgrades flow through hardware fingerprinting, token-bucket throttling, atomic disk writes, and the Node.js 22 native-fetch <code>grok_socketio_bot.js</code> module.</p></div></article></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div><h2>How It Works &mdash; End-to-End Architecture</h2><p>Data flow, concurrency guarantees, and production AI/automation subsystems</p></div>
+      </div>
+      <div class="flow-grid"><div class="flow-step"><div class="step-num">Step 1 • Edge</div><h3>Nginx Reverse Proxy</h3><p>Terminates HTTP connections and upgrades WebSocket frames cleanly to the Node.js Socket.IO cluster.</p></div><div class="flow-step"><div class="step-num">Step 2 • Shield</div><h3>Fingerprint + Rate Gate</h3><p>Checks WebGL/Canvas client invariants and per-socket token buckets in O(1) memory before accepting events.</p></div><div class="flow-step"><div class="step-num">Step 3 • AI Bot</div><h3>@grok Room Middleware</h3><p>Detects <code>@grok</code> mentions, supplies sliding room history to <code>grok-4.3</code>, and filters policy violations.</p></div><div class="flow-step"><div class="step-num">Step 4 • Persist</div><h3>Atomic State + Sweeper</h3><p>Writes sanitized message state atomically via temp-file rename and expires temporary uploads automatically.</p></div></div>
+    </section>
+
+    <section class="deep-grid"><div class="deep-card"><h3>Production Engineering Highlights</h3><ul><li>Zero external dependency runtime for the companion <code>grok_socketio_bot.js</code> middleware (tested natively via <code>node --test</code>).</li><li>Designed for instant load & resilience under bursts on OCI ARM64 compute.</li></ul></div><div class="deep-card"><h3>Safety &amp; Moderation Hygiene</h3><ul><li>Automated keyword & safety filters plus role-scoped room administration keep public tech/startup channels clean.</li></ul></div></section>
+
+    <footer class="page-footer">
+      <span>Built by Raja Sekhar Avatala &bull; <a style="color:#38bdf8;" href="https://github.com/A-Raja">Portfolio Hub</a> &bull; <a style="color:#38bdf8;" href="https://x.com/RajaForge">@RajaForge</a></span>
+      <span>Visual Showcase Portal &mdash; Proprietary Core Source Code Protected</span>
+    </footer>
+  </main>
+  
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="Expanded Screenshot"/>
+</div>
+<script>
+document.querySelectorAll('.shot-card img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  });
+});
+</script>
+
+</body>
+</html>
