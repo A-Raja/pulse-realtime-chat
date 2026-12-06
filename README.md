@@ -1,6 +1,6 @@
-# Grok Realtime Community Chat — Architecture Showcase & `@grok` Socket.IO Bot
+# Pulse Realtime Chat — Distributed Socket.IO Showcase & `@grok` Middleware
 
-[![CI](https://github.com/A-Raja/grok-realtime-community-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/A-Raja/grok-realtime-community-chat/actions/workflows/ci.yml)
+[![CI](https://github.com/A-Raja/pulse-realtime-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/A-Raja/pulse-realtime-chat/actions/workflows/ci.yml)
 
 > **Live Production Platform:** **[http://152.70.74.91/](http://152.70.74.91/)** *(Deployed on Oracle Cloud Linux)*  
 > **Notice:** Core production server code, hardware anti-bot fingerprinting, token-bucket rate limiting, and admin moderation internals are kept in a **private repository** to protect live deployment security. This public repository provides the system architecture showcase and the open-source **`@grok` (`grok-4.3`) Socket.IO middleware**.
